@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Indium (In)</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#1f0d0d,#3b1b1b,#6b2e2e,#1f0d0d);
+    background-size:300% 300%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+    padding-bottom:60px;
+}
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    text-align:center;
+    margin-top:30px;
+    font-size:42px;
+    text-shadow:0 0 18px #ff9d9d;
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.07);
+    box-shadow:0 0 25px rgba(255,150,150,0.25);
+    backdrop-filter:blur(10px);
+}
+.section-title{
+    font-size:26px;
+    margin-bottom:10px;
+    color:#ffc8c8;
+    text-shadow:0 0 8px #ffe6e6;
+}
+
+/* Atom */
+.atom-container{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+.atom{
+    position:relative;
+    width:560px;
+    height:560px;
+}
+.nucleus{
+    position:absolute;
+    width:150px;height:150px;
+    background:#ffd1d1;
+    color:black;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-weight:bold;
+    font-size:22px;
+    box-shadow:0 0 25px #ffe6e6;
+}
+
+.orbit{
+    position:absolute;
+    border:2px solid rgba(255,255,255,0.35);
+    border-radius:50%;
+    animation:rotate linear infinite;
+}
+.electron{
+    width:17px;height:17px;
+    background:#ffdede;
+    border-radius:50%;
+    position:absolute;
+    top:-8px;left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 10px #ffecec;
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.orbit.k{width:170px;height:170px;top:195px;left:195px;animation-duration:4s;}
+.orbit.l{width:270px;height:270px;top:145px;left:145px;animation-duration:6s;}
+.orbit.m{width:370px;height:370px;top:95px;left:95px;animation-duration:8s;}
+.orbit.n{width:470px;height:470px;top:45px;left:45px;animation-duration:10s;}
+.orbit.o{width:550px;height:550px;top:5px;left:5px;animation-duration:12s;}
+
+</style>
+</head>
+
+<body>
+
+<h1>Nguyên tố Indium (In)</h1>
+
+<!-- Thông tin cơ bản -->
+<div class="card">
+<div class="section-title">Thông tin cơ bản</div>
+<p><b>Kí hiệu:</b> In</p>
+<p><b>Tên tiếng Việt:</b> Indi</p>
+<p><b>Tên tiếng Anh:</b> Indium</p>
+<p><b>Phiên âm:</b> /ˈɪndiəm/</p>
+<p><b>Số hiệu nguyên tử:</b> 49</p>
+<p><b>Nguyên tử khối:</b> 114.82</p>
+<p><b>Độ âm điện:</b> 1.78</p>
+<p><b>Nhóm:</b> IIIA (13)</p>
+<p><b>Chu kì:</b> 5</p>
+<p><b>Cấu hình electron:</b> [Kr] 4d¹⁰ 5s² 5p¹</p>
+<p><b>Số oxi hóa:</b> +1, +3</p>
+</div>
+
+<!-- Phát âm -->
+<div class="card">
+<div class="section-title">Phát âm</div>
+<button onclick="speak('Indium','en-GB')">Anh - UK</button>
+<button onclick="speak('Indium','en-US')">Anh - US</button>
+<button onclick="speak('Indi','vi-VN')">Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text,lang){
+    let u=new SpeechSynthesisUtterance(text);
+    u.lang=lang;
+    speechSynthesis.speak(u);
+}
+</script>
+
+<!-- Electron Model -->
+<div class="card">
+<div class="section-title">Mô hình nguyên tử — Electron động</div>
+
+<div class="atom-container">
+<div class="atom">
+
+<div class="nucleus">In<br>Z=49</div>
+
+<!-- K -->
+<div class="orbit k">
+<script>
+let K=document.currentScript.parentNode;
+for(let i=0;i<2;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*180}deg) translateX(85px)`;
+    K.appendChild(e);
+}
+</script>
+</div>
+
+<!-- L (8e) -->
+<div class="orbit l">
+<script>
+let L=document.currentScript.parentNode;
+for(let i=0;i<8;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*45}deg) translateX(135px)`;
+    L.appendChild(e);
+}
+</script>
+</div>
+
+<!-- M (18e) -->
+<div class="orbit m">
+<script>
+let M=document.currentScript.parentNode;
+for(let i=0;i<18;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*(360/18)}deg) translateX(185px)`;
+    M.appendChild(e);
+}
+</script>
+</div>
+
+<!-- N (18e) -->
+<div class="orbit n">
+<script>
+let N=document.currentScript.parentNode;
+for(let i=0;i<18;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*(360/18)}deg) translateX(235px)`;
+    N.appendChild(e);
+}
+</script>
+</div>
+
+<!-- O (3e) -->
+<div class="orbit o">
+<script>
+let O=document.currentScript.parentNode;
+for(let i=0;i<3;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*120}deg) translateX(275px)`;
+    O.appendChild(e);
+}
+</script>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- Tính chất vật lí -->
+<div class="card">
+<div class="section-title">Tính chất vật lí</div>
+<ul>
+<li>Kim loại mềm, màu trắng bạc hơi xanh.</li>
+<li>Nhiệt độ nóng chảy: 156.6°C.</li>
+<li>Dễ dát mỏng, dễ uốn.</li>
+<li>Khá hiếm trong tự nhiên.</li>
+</ul>
+</div>
+
+<!-- Tính chất hóa học -->
+<div class="card">
+<div class="section-title">Tính chất hóa học</div>
+<ul>
+<li>In là kim loại hoạt động yếu.</li>
+<li>Tác dụng với axit mạnh:  
+2In + 6HCl → 2InCl₃ + 3H₂</li>
+<li>Tác dụng với oxi:  
+4In + 3O₂ → 2In₂O₃</li>
+<li>Tác dụng với halogen:  
+2In + 3Cl₂ → 2InCl₃</li>
+</ul>
+</div>
+
+<!-- Ứng dụng -->
+<div class="card">
+<div class="section-title">Ứng dụng</div>
+<ul>
+<li>Sản xuất lớp phủ ITO cho màn hình cảm ứng.</li>
+<li>Dùng trong hợp kim nóng chảy thấp.</li>
+<li>Dùng làm mối hàn đặc biệt.</li>
+<li>Ứng dụng mạnh trong công nghệ bán dẫn (InP, InGaAs).</li>
+</ul>
+</div>
+
+<!-- PTHH -->
+<div class="card">
+<div class="section-title">Phương trình hóa học tiêu biểu</div>
+<ul>
+<li>2In + 3Cl₂ → 2InCl₃</li>
+<li>4In + 3O₂ → 2In₂O₃</li>
+<li>2In + 6HCl → 2InCl₃ + 3H₂</li>
+</ul>
+</div>
+
+</body>
+</html>
